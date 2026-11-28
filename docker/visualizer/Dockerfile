@@ -8,7 +8,7 @@
 #
 # Credentials are passed at run time by Compose, not baked into the image.
 
-FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS build
+FROM node:24-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS build
 
 # Pinned upstream commit (2026-11-13). To update: change the SHA, rebuild, re-test.
 ADD https://github.com/anduril/sample-app-entity-visualizer.git#439255e9be30f7b855f166cfce3709140d2b18d3 /app
@@ -17,7 +17,7 @@ WORKDIR /app
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --no-audit --no-fund
 
-FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS runtime
+FROM node:24-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS runtime
 
 # Take Debian security fixes newer than the pinned base image. Drop the package
 # managers: nothing is installed at run time, and their bundled libraries carry CVEs.
