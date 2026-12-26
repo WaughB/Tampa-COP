@@ -59,7 +59,7 @@ services:
   readsb:
     profiles:
       - sdr
-    image: ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder@sha256:ed8a1395ad666d792d23e5306e468d12e91ff7b5a2c435fe8ff1868bbb7e3be5
+    image: ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder@sha256:a49da244b5eb53848c84af542e0587d87f3800776f7471d90af20b0de46a4de8
     environment:
       TZ: UTC
       READSB_DEVICE_TYPE: rtlsdr
